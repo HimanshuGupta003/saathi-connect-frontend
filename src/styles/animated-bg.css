@@ -1,0 +1,81 @@
+/* Vivid animated base gradient */
+.bg-gradient-pan {
+  background: linear-gradient(120deg,
+    rgba(244, 63, 94, 0.35) 0%,
+    rgba(59, 130, 246, 0.35) 50%,
+    rgba(250, 204, 21, 0.35) 100%);
+  background-size: 200% 200%;
+}
+@keyframes gradientPan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.animate-gradient-pan { animation: gradientPan 18s ease-in-out infinite; }
+
+/* Floating blurred color orbs (highly visible) */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  animation: float 22s ease-in-out infinite;
+  will-change: transform;
+}
+.orb-1 {
+  top: -12%; left: -10%;
+  width: 42vw; height: 42vw;
+  background: radial-gradient(circle at 30% 30%, rgba(244, 63, 94, 0.75), rgba(244, 63, 94, 0.05) 65%);
+  animation-delay: 0s;
+}
+.orb-2 {
+  right: -12%; top: 40%;
+  width: 48vw; height: 48vw;
+  background: radial-gradient(circle at 70% 40%, rgba(59, 130, 246, 0.7), rgba(59, 130, 246, 0.05) 65%);
+  animation-delay: 3s;
+}
+.orb-3 {
+  left: 25%; bottom: -8%;
+  width: 36vw; height: 36vw;
+  background: radial-gradient(circle at 40% 60%, rgba(250, 204, 21, 0.7), rgba(250, 204, 21, 0.05) 65%);
+  animation-delay: 6s;
+}
+@keyframes float {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  33%  { transform: translate3d(30px,-20px,0) scale(1.06); }
+  66%  { transform: translate3d(-25px,25px,0) scale(0.96); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+
+/* Subtle animated grid for depth */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(17, 24, 39, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 24, 39, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+@keyframes gridPan {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 112px 112px, 112px 112px; }
+}
+.animate-grid-pan { animation: gridPan 60s linear infinite; }
+
+/* Fine grain to avoid banding */
+.grain {
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Animated blobs and gradient layer */
+@keyframes blob {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(30px, -20px) scale(1.08); }
+  66%  { transform: translate(-20px, 25px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+.animate-blob { animation: blob 12s ease-in-out infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
